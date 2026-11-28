@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EviTrack — Pencatatan Barang Bukti Digital</title>
+  <meta name="description" content="EviTrack membantu advokat menerima, mendata, dan menyimpan barang bukti secara digital dengan berita acara yang rapi dan berstandar hukum." />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { DEFAULT: '#8B0000', 50: '#fff0f0', 100: '#ffd6d6', 200: '#ffadad', 300: '#ff6b6b', 400: '#cc0000', 500: '#8B0000', 600: '#7a0000', 700: '#660000', 800: '#4d0000', 900: '#330000' },
+            gold: { DEFAULT: '#c9933a', light: '#e8b55a', dark: '#a07020' },
+          },
+          fontFamily: {
+            sans:  ['"Source Sans Pro"', '"Inter"', 'system-ui', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Source+Sans+Pro:wght@400;600;700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="font-sans bg-white text-gray-800 antialiased">
+
+  <!-- ═══════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════ -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/97 backdrop-blur-md border-b border-gold/20 shadow-sm transition-all duration-300">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between" style="height:4.5rem;">
+      <!-- Logo -->
+      <a href="#beranda" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 bg-navy rounded-xl flex items-center justify-center group-hover:bg-navy-400 transition-colors shadow-sm">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8b55a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div class="leading-none">
+          <span class="font-serif text-xl font-bold text-navy tracking-tight">Evi<span class="text-gold">Track</span></span>
+          <span class="block text-[10px] font-semibold text-gold/70 tracking-[0.18em] uppercase">Evidence &amp; Legal</span>
+        </div>
+      </a>
+      <!-- Desktop Nav -->
+      <ul class="hidden md:flex items-center gap-1 text-sm font-medium text-gray-600">
+        <li><a href="#beranda" class="nav-link px-3 py-2 rounded-lg hover:text-navy hover:bg-navy/5 transition-colors">Beranda</a></li>
+        <li><a href="#jenis-bukti" class="nav-link px-3 py-2 rounded-lg hover:text-navy hover:bg-navy/5 transition-colors">Jenis Bukti</a></li>
+        <li><a href="#daftar-bukti" class="nav-link px-3 py-2 rounded-lg hover:text-navy hover:bg-navy/5 transition-colors">Daftar Bukti</a></li>
+        <li><a href="#cara-kerja" class="nav-link px-3 py-2 rounded-lg hover:text-navy hover:bg-navy/5 transition-colors">Cara Kerja</a></li>
+        <li><a href="#faq" class="nav-link px-3 py-2 rounded-lg hover:text-navy hover:bg-navy/5 transition-colors">FAQ</a></li>
+        <li><a href="#kontak" class="nav-link px-3 py-2 rounded-lg hover:text-navy hover:bg-navy/5 transition-colors">Kontak</a></li>
+      </ul>
+      <!-- CTA -->
+      <a href="#jenis-bukti" class="hidden md:inline-flex items-center gap-2 bg-navy text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-navy-400 transition-all shadow-md hover:-translate-y-0.5">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        Catat Bukti
+      </a>
+      <!-- Mobile hamburger -->
+      <button id="hamburger-btn" aria-label="Buka menu" class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f2d5c" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </nav>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gold/20 px-4 pb-4">
+      <ul class="flex flex-col gap-1 pt-3 text-sm font-medium text-gray-700">
+        <li><a href="#beranda" class="mobile-nav-link block px-3 py-2 rounded-lg hover:text-navy hover:bg-navy/5">Beranda</a></li>
+        <li><a href="#jenis-bukti" class="mobile-nav-link block px-3 py-2 rounded-lg hover:text-navy hover:bg-navy/5">Jenis Bukti</a></li>
+        <li><a href="#daftar-bukti" class="mobile-nav-link block px-3 py-2 rounded-lg hover:text-navy hover:bg-navy/5">Daftar Bukti</a></li>
+        <li><a href="#cara-kerja" class="mobile-nav-link block px-3 py-2 rounded-lg hover:text-navy hover:bg-navy/5">Cara Kerja</a></li>
+        <li><a href="#faq" class="mobile-nav-link block px-3 py-2 rounded-lg hover:text-navy hover:bg-navy/5">FAQ</a></li>
+        <li><a href="#kontak" class="mobile-nav-link block px-3 py-2 rounded-lg hover:text-navy hover:bg-navy/5">Kontak</a></li>
+        <li class="pt-2 border-t border-gray-100 mt-2"><a href="#jenis-bukti" class="mobile-nav-link inline-flex bg-navy text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-navy-400 transition-colors">Catat Bukti Sekarang</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ═══════════════════════════════════════════
+         HERO SECTION
+    ═══════════════════════════════════════════ -->
+    <section id="beranda" class="relative min-h-screen flex items-center overflow-hidden pt-16" style="background: linear-gradient(135deg, #1a0000 0%, #5a0000 25%, #8B0000 55%, #6b0000 80%, #2d0000 100%);">
+      <!-- Background: subtle grid/noise overlay -->
+      <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="hero-grid-pattern absolute inset-0 opacity-[0.05]"></div>
+        <!-- Warm radial glow top-right -->
+        <div class="absolute -top-32 -right-32 w-[700px] h-[700px] rounded-full blur-[120px]" style="background:radial-gradient(circle, rgba(201,147,58,0.12) 0%, transparent 70%)"></div>
+        <!-- Dark vignette bottom-left -->
+        <div class="absolute bottom-0 -left-24 w-[500px] h-[500px] rounded-full blur-[90px]" style="background:radial-gradient(circle, rgba(0,0,0,0.5) 0%, transparent 70%)"></div>
+        <!-- Gold decorative line divider left -->
+        <div class="absolute left-0 top-0 h-full w-[3px] bg-gradient-to-b from-transparent via-gold/60 to-transparent"></div>
+        <!-- Gold decorative line divider right -->
+        <div class="absolute right-0 top-0 h-full w-[2px] bg-gradient-to-b from-transparent via-gold/25 to-transparent"></div>
+        <!-- Subtle horizontal rule near top -->
+        <div class="absolute top-20 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent"></div>
+      </div>
+
+      <!-- Background Illustration: Evidence & Investigation Scene -->
+      <div class="absolute inset-0 w-full h-full pointer-events-none overflow-hidden" aria-hidden="true">
+        <svg viewBox="0 0 1200 700" fill="none" xmlns="http://www.w3.org/2000/svg" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice" style="opacity:0.13;">
+
+          <!-- ══ GIANT FINGERPRINT (center background) ══ -->
+          <g transform="translate(600,340)">
+            <ellipse cx="0" cy="0" rx="22" ry="26" stroke="#e8b55a" stroke-width="3" fill="none"/>
+            <path d="M-36,-6 Q0,-52 36,-6" stroke="#e8b55a" stroke-width="2.4" fill="none"/>
+            <path d="M-36,8 Q0,-68 36,8" stroke="#e8b55a" stroke-width="2.4" fill="none"/>
+            <path d="M-56,-8 Q0,-82 56,-8" stroke="#e8b55a" stroke-width="2.2" fill="none"/>
+            <path d="M-56,12 Q0,-98 56,12" stroke="#e8b55a" stroke-width="2.2" fill="none"/>
+            <path d="M-76,-10 Q0,-112 76,-10" stroke="#e8b55a" stroke-width="2" fill="none"/>
+            <path d="M-76,16 Q0,-128 76,16" stroke="#e8b55a" stroke-width="2" fill="none"/>
+            <path d="M-96,-12 Q0,-142 96,-12" stroke="#e8b55a" stroke-width="1.8" fill="none"/>
+            <path d="M-96,20 Q0,-158 96,20" stroke="#e8b55a" stroke-width="1.8" fill="none"/>
+            <path d="M-116,-14 Q0,-170 116,-14" stroke="#e8b55a" stroke-width="1.6" fill="none"/>
+            <path d="M-116,24 Q0,-186 116,24" stroke="#e8b55a" stroke-width="1.6" fill="none"/>
+            <path d="M-136,-16 Q0,-196 136,-16" stroke="#e8b55a" stroke-width="1.4" fill="none"/>
+            <path d="M-136,28 Q0,-210 136,28" stroke="#e8b55a" stroke-width="1.4" fill="none"/>
+            <path d="M-155,-18 Q0,-222 155,-18" stroke="#e8b55a" stroke-width="1.2" fill="none"/>
+            <path d="M-155,32 Q0,-236 155,32" stroke="#e8b55a" stroke-width="1.2" fill="none"/>
+            <path d="M-36,24 Q0,52 36,24" stroke="#e8b55a" stroke-width="2.4" fill="none"/>
+            <path d="M-56,32 Q0,76 56,32" stroke="#e8b55a" stroke-width="2.2" fill="none"/>
+            <path d="M-76,40 Q0,100 76,40" stroke="#e8b55a" stroke-width="2" fill="none"/>
+            <path d="M-96,48 Q0,124 96,48" stroke="#e8b55a" stroke-width="1.8" fill="none"/>
+            <path d="M-116,56 Q0,148 116,56" stroke="#e8b55a" stroke-width="1.6" fill="none"/>
+            <path d="M-136,64 Q0,172 136,64" stroke="#e8b55a" stroke-width="1.4" fill="none"/>
+            <path d="M-155,72 Q0,196 155,72" stroke="#e8b55a" stroke-width="1.2" fill="none"/>
+          </g>
+
+          <!-- ══ MAGNIFYING GLASS (left side) ══ -->
+          <g transform="translate(180,250)" opacity="0.85">
+            <circle cx="0" cy="0" r="110" stroke="white" stroke-width="8" fill="none"/>
+            <circle cx="0" cy="0" r="96" stroke="white" stroke-width="2" fill="none" opacity="0.35"/>
+            <line x1="78" y1="78" x2="175" y2="185" stroke="white" stroke-width="13" stroke-linecap="round"/>
+            <line x1="68" y1="88" x2="165" y2="195" stroke="rgba(255,255,255,0.3)" stroke-width="4" stroke-linecap="round"/>
+            <line x1="-96" y1="0" x2="96" y2="0" stroke="white" stroke-width="1.5" opacity="0.25"/>
+            <line x1="0" y1="-96" x2="0" y2="96" stroke="white" stroke-width="1.5" opacity="0.25"/>
+            <ellipse cx="0" cy="2" rx="10" ry="12" stroke="#e8b55a" stroke-width="2" fill="none"/>
+            <path d="M-18,-2 Q0,-28 18,-2" stroke="#e8b55a" stroke-width="1.6" fill="none"/>
+            <path d="M-30,-4 Q0,-42 30,-4" stroke="#e8b55a" stroke-width="1.4" fill="none"/>
+            <path d="M-42,-6 Q0,-56 42,-6" stroke="#e8b55a" stroke-width="1.2" fill="none"/>
+            <path d="M-18,14 Q0,34 18,14" stroke="#e8b55a" stroke-width="1.6" fill="none"/>
+            <path d="M-30,22 Q0,52 30,22" stroke="#e8b55a" stroke-width="1.4" fill="none"/>
+            <path d="M-42,30 Q0,70 42,30" stroke="#e8b55a" stroke-width="1.2" fill="none"/>
+          </g>
+
+          <!-- ══ EVIDENCE BAG (bottom-left) ══ -->
+          <g transform="translate(60,500)" opacity="0.70">
+            <rect x="0" y="40" width="220" height="160" rx="8" stroke="white" stroke-width="3" fill="none"/>
+            <rect x="0" y="0" width="220" height="50" rx="8" stroke="white" stroke-width="3" fill="none"/>
+            <rect x="10" y="10" width="200" height="30" rx="4" stroke="#e8b55a" stroke-width="2" fill="none"/>
+            <rect x="16" y="16" width="100" height="8" rx="3" fill="#e8b55a" opacity="0.9"/>
+            <rect x="16" y="27" width="68" height="5" rx="2" fill="white" opacity="0.55"/>
+            <line x1="136" y1="13" x2="136" y2="37" stroke="#e8b55a" stroke-width="2.5"/>
+            <line x1="142" y1="13" x2="142" y2="37" stroke="#e8b55a" stroke-width="1.5"/>
+            <line x1="147" y1="13" x2="147" y2="37" stroke="#e8b55a" stroke-width="3.5"/>
+            <line x1="153" y1="13" x2="153" y2="37" stroke="#e8b55a" stroke-width="2"/>
+            <line x1="158" y1="13" x2="158" y2="37" stroke="#e8b55a" stroke-width="1.5"/>
+            <line x1="163" y1="13" x2="163" y2="37" stroke="#e8b55a" stroke-width="3"/>
+            <line x1="168" y1="13" x2="168" y2="37" stroke="#e8b55a" stroke-width="1.5"/>
+            <line x1="173" y1="13" x2="173" y2="37" stroke="#e8b55a" stroke-width="2.5"/>
+            <line x1="178" y1="13" x2="178" y2="37" stroke="#e8b55a" stroke-width="1"/>
+            <line x1="183" y1="13" x2="183" y2="37" stroke="#e8b55a" stroke-width="2"/>
+            <line x1="188" y1="13" x2="188" y2="37" stroke="#e8b55a" stroke-width="3"/>
+            <line x1="193" y1="13" x2="193" y2="37" stroke="#e8b55a" stroke-width="1.5"/>
+            <rect x="18" y="58" width="184" height="8" rx="3" fill="white" opacity="0.32"/>
+            <rect x="18" y="74" width="160" height="8" rx="3" fill="white" opacity="0.26"/>
+            <rect x="18" y="90" width="174" height="8" rx="3" fill="white" opacity="0.30"/>
+            <rect x="18" y="106" width="130" height="8" rx="3" fill="white" opacity="0.24"/>
+            <rect x="18" y="128" width="100" height="10" rx="3" fill="#e8b55a" opacity="0.40"/>
+            <rect x="18" y="146" width="184" height="7" rx="3" fill="white" opacity="0.22"/>
+            <rect x="18" y="160" width="140" height="7" rx="3" fill="white" opacity="0.20"/>
+          </g>
+
+          <!-- ══ DNA DOUBLE HELIX (right side) ══ -->
+          <g transform="translate(1050,40)" opacity="0.70">
+            <path d="M0,0 C-45,45 45,90 0,135 C-45,180 45,225 0,270 C-45,315 45,360 0,405 C-45,450 45,495 0,540 C-45,585 45,630 0,650" stroke="white" stroke-width="3.5" fill="none"/>
+            <path d="M0,0 C45,45 -45,90 0,135 C45,180 -45,225 0,270 C45,315 -45,360 0,405 C45,450 -45,495 0,540 C45,585 -45,630 0,650" stroke="white" stroke-width="3.5" fill="none"/>
+            <line x1="-30" y1="22" x2="30" y2="22" stroke="#e8b55a" stroke-width="2.5"/>
+            <line x1="-42" y1="45" x2="42" y2="45" stroke="#e8b55a" stroke-width="2.2"/>
+            <line x1="-30" y1="67" x2="30" y2="67" stroke="#e8b55a" stroke-width="2.5"/>
+            <line x1="-42" y1="90" x2="42" y2="90" stroke="#e8b55a" stroke-width="2.2"/>
+            <line x1="-30" y1="112" x2="30" y2="112" stroke="#e8b55a" stroke-width="2.5"/>
+            <line x1="-42" y1="135" x2="42" y2="135" stroke="#e8b55a" stroke-width="2.2"/>
+            <line x1="-30" y1="157" x2="30" y2="157" stroke="#e8b55a" stroke-width="2.5"/>
+            <line x1="-42" y1="180" x2="42" y2="180" stroke="#e8b55a" stroke-width="2.2"/>
+            <line x1="-30" y1="202" x2="30" y2="202" stroke="#e8b55a" stroke-width="2.5"/>
+            <line x1="-42" y1="225" x2="42" y2="225" stroke="#e8b55a" stroke-width="2.2"/>
+            <line x1="-30" y1="247" x2="30" y2="247" stroke="#e8b55a" stroke-width="2.5"/>
+            <line x1="-42" y1="270" x2="42" y2="270" stroke="#e8b55a" stroke-width="2.2"/>
+            <line x1="-30" y1="292" x2="30" y2="292" stroke="#e8b55a" stroke-width="2.5"/>
+            <line x1="-42" y1="315" x2="42" y2="315" stroke="#e8b55a" stroke-width="2.2"/>
+            <line x1="-30" y1="337" x2="30" y2="337" stroke="#e8b55a" stroke-width="2.5"/>
+            <line x1="-42" y1="360" x2="42" y2="360" stroke="#e8b55a" stroke-width="2.2"/>
+            <line x1="-30" y1="382" x2="30" y2="382" stroke="#e8b55a" stroke-width="2.5"/>
+            <line x1="-42" y1="405" x2="42" y2="405" stroke="#e8b55a" stroke-width="2.2"/>
+            <line x1="-30" y1="427" x2="30" y2="427" stroke="#e8b55a" stroke-width="2.5"/>
+            <line x1="-42" y1="450" x2="42" y2="450" stroke="#e8b55a" stroke-width="2.2"/>
+            <line x1="-30" y1="472" x2="30" y2="472" stroke="#e8b55a" stroke-width="2.5"/>
+            <line x1="-42" y1="495" x2="42" y2="495" stroke="#e8b55a" stroke-width="2.2"/>
+            <line x1="-30" y1="517" x2="30" y2="517" stroke="#e8b55a" stroke-width="2.5"/>
+            <line x1="-42" y1="540" x2="42" y2="540" stroke="#e8b55a" stroke-width="2.2"/>
+            <line x1="-30" y1="562" x2="30" y2="562" stroke="#e8b55a" stroke-width="2.5"/>
+            <line x1="-42" y1="610" x2="42" y2="610" stroke="#e8b55a" stroke-width="2.2"/>
+          </g>
+
+          <!-- ══ SCALES OF JUSTICE (center-bottom) ══ -->
+          <g transform="translate(600,580)" opacity="0.60">
+            <line x1="0" y1="-30" x2="0" y2="80" stroke="white" stroke-width="4" stroke-linecap="round"/>
+            <line x1="-60" y1="80" x2="60" y2="80" stroke="white" stroke-width="4" stroke-linecap="round"/>
+            <line x1="-120" y1="-30" x2="120" y2="-30" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M-120,-30 L-150,20 L-90,20 Z" stroke="white" stroke-width="2.5" fill="none"/>
+            <path d="M120,-30 L90,28 L150,28 Z" stroke="white" stroke-width="2.5" fill="none"/>
+            <circle cx="0" cy="-42" r="10" stroke="white" stroke-width="2.5" fill="none"/>
+          </g>
+
+          <!-- ══ EVIDENCE TAG (top-right area) ══ -->
+          <g transform="translate(850,80)" opacity="0.55">
+            <rect x="0" y="0" width="140" height="90" rx="6" stroke="white" stroke-width="2.5" fill="none"/>
+            <circle cx="-12" cy="45" r="8" stroke="white" stroke-width="2.5" fill="none"/>
+            <line x1="-4" y1="45" x2="0" y2="45" stroke="white" stroke-width="2.5"/>
+            <rect x="12" y="12" width="80" height="8" rx="3" fill="#e8b55a" opacity="0.8"/>
+            <rect x="12" y="26" width="60" height="6" rx="2" fill="white" opacity="0.45"/>
+            <rect x="12" y="38" width="100" height="6" rx="2" fill="white" opacity="0.35"/>
+            <rect x="12" y="50" width="85" height="6" rx="2" fill="white" opacity="0.35"/>
+            <rect x="12" y="62" width="70" height="6" rx="2" fill="white" opacity="0.30"/>
+            <rect x="12" y="74" width="45" height="6" rx="2" fill="#e8b55a" opacity="0.45"/>
+          </g>
+
+        </svg>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Left: Text -->
+        <div class="text-white">
+          <div class="inline-flex items-center gap-2 bg-gold/20 border border-gold/40 text-gold-light text-xs font-semibold px-4 py-1.5 rounded-full mb-7 tracking-widest uppercase">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Khusus untuk Advokat &amp; Tim Hukum
+          </div>
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.1] mb-6 tracking-tight">
+            Catat Barang Bukti<br/>
+            <span class="text-gold-light italic">Rapi &amp; Terstandar</span>
+          </h1>
+          <p class="text-red-100/90 text-lg leading-relaxed mb-9 max-w-lg font-light">
+            EviTrack membantu advokat menerima, mendata, dan menyimpan barang bukti secara digital — dilengkapi berita acara penerimaan berstandar hukum Indonesia.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#jenis-bukti" class="inline-flex items-center gap-2.5 bg-gold text-white font-bold px-7 py-4 rounded-xl hover:bg-gold-dark transition-all shadow-xl hover:-translate-y-0.5 tracking-wide text-sm uppercase">
+              Mulai Mencatat
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#cara-kerja" class="inline-flex items-center gap-2 border border-white/30 text-white font-medium px-7 py-4 rounded-xl hover:bg-white/10 hover:border-white/50 transition-all text-sm">
+              Cara Kerja
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            </a>
+          </div>
+          <!-- Stats -->
+          <div class="flex flex-wrap gap-8 mt-12 pt-8 border-t border-white/20">
+            <div>
+              <p class="text-2xl font-bold text-gold-light font-serif">5+</p>
+              <p class="text-red-200 text-xs mt-0.5">Jenis Bukti</p>
+            </div>
+            <div class="w-px bg-white/20 self-stretch hidden sm:block"></div>
+            <div>
+              <p class="text-2xl font-bold text-gold-light font-serif">100%</p>
+              <p class="text-red-200 text-xs mt-0.5">Gratis</p>
+            </div>
+            <div class="w-px bg-white/20 self-stretch hidden sm:block"></div>
+            <div>
+              <p class="text-2xl font-bold text-gold-light font-serif">Chain of Custody</p>
+              <p class="text-red-200 text-xs mt-0.5">Tercatat Otomatis</p>
+            </div>
+          </div>
+        </div>
+        <!-- Right: Illustration card -->
+        <div class="hidden lg:flex flex-col gap-4">
+          <div class="bg-white rounded-2xl shadow-2xl p-6 hero-card">
+            <div class="flex items-center gap-3 mb-4 pb-4 border-b border-gray-100">
+              <div class="w-10 h-10 bg-navy rounded-xl flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8b55a" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <p class="font-serif font-bold text-navy text-sm">Berita Acara Penerimaan</p>
+                <p class="text-xs text-gray-400">Bukti Elektronik — B.A.PB-001</p>
+              </div>
+              <span class="ml-auto text-xs bg-green-100 text-green-700 font-semibold px-2 py-0.5 rounded-full">Tersimpan</span>
+            </div>
+            <div class="space-y-2">
+              <div class="h-2 bg-navy/10 rounded-full w-full"></div>
+              <div class="h-2 bg-gold/20 rounded-full w-5/6"></div>
+              <div class="h-2 bg-navy/10 rounded-full w-4/5"></div>
+              <div class="h-2 bg-navy/10 rounded-full w-full"></div>
+              <div class="h-2 bg-gold/20 rounded-full w-3/4"></div>
+              <div class="h-2 bg-navy/10 rounded-full w-5/6"></div>
+            </div>
+            <div class="mt-5 flex gap-2">
+              <div class="flex-1 bg-navy text-white text-xs font-semibold text-center py-2 rounded-lg">Cetak PDF</div>
+              <div class="flex-1 border border-navy text-navy text-xs font-semibold text-center py-2 rounded-lg">Tambah ke Daftar</div>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <div class="flex-1 bg-white/10 border border-white/20 rounded-xl p-4 backdrop-blur-sm text-white text-center">
+              <p class="font-serif text-lg font-bold text-gold-light">3 Bukti</p>
+              <p class="text-xs text-red-200 mt-0.5">Tercatat hari ini</p>
+            </div>
+            <div class="flex-1 bg-gold text-white rounded-xl p-4 text-center">
+              <p class="font-serif text-lg font-bold">Chain OK</p>
+              <p class="text-xs text-white/80 mt-0.5">Rantai penguasaan lengkap</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Wave divider -->
+      <div class="absolute bottom-0 left-0 right-0">
+        <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full h-12 md:h-16">
+          <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#ffffff"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         JENIS BARANG BUKTI
+    ═══════════════════════════════════════════ -->
+    <section id="jenis-bukti" class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+          <span class="text-gold font-semibold text-xs uppercase tracking-[0.2em] border border-gold/30 px-4 py-1 rounded-full">Kategori Bukti</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-5 mb-4">Pilih Jenis Barang Bukti</h2>
+          <p class="text-gray-500 max-w-xl mx-auto leading-relaxed text-sm">Pilih kategori barang bukti yang akan dicatat. Formulir dan berita acara akan disesuaikan secara otomatis.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="bukti-cards"></div>
+        <!-- Disclaimer -->
+        <div class="mt-10 bg-amber-50 border border-amber-200 rounded-xl p-5 flex gap-4 items-start">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <p class="text-amber-800 text-sm leading-relaxed"><strong>Disclaimer:</strong> Berita acara yang dihasilkan oleh EviTrack hanyalah draf umum untuk referensi awal dan <strong>belum merupakan produk hukum yang mengikat</strong>. Sebaiknya ditinjau dan disahkan oleh advokat, notaris, atau pejabat berwenang sebelum digunakan dalam proses hukum nyata.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         DAFTAR BUKTI TERSIMPAN
+    ═══════════════════════════════════════════ -->
+    <section id="daftar-bukti" class="py-24" style="background: linear-gradient(160deg,#f0f4fb 0%,#f8f5ff 50%,#f0f4fb 100%);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+          <div>
+            <span class="text-gold font-semibold text-xs uppercase tracking-[0.2em] border border-gold/30 px-4 py-1 rounded-full">Arsip Digital</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-5 mb-2">Daftar Barang Bukti</h2>
+            <p class="text-gray-500 text-sm">Data tersimpan di perangkat Anda (localStorage). Total: <strong id="total-bukti" class="text-navy">0</strong> bukti.</p>
+          </div>
+          <button id="btn-clear-all" class="inline-flex items-center gap-2 text-sm font-semibold text-red-600 border border-red-200 px-4 py-2.5 rounded-xl hover:bg-red-50 transition-colors">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+            Hapus Semua
+          </button>
+        </div>
+        <!-- Evidence list table -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+          <div id="bukti-list-empty" class="py-16 text-center">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#d1d5db" stroke-width="1.5" stroke-linecap="round" class="mx-auto mb-4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <p class="text-gray-400 text-sm font-medium">Belum ada barang bukti yang dicatat.</p>
+            <a href="#jenis-bukti" class="mt-3 inline-flex items-center gap-1 text-navy text-sm font-semibold hover:underline">Mulai mencatat sekarang →</a>
+          </div>
+          <div id="bukti-list-table" class="hidden overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="bg-navy/5 border-b border-gray-100">
+                  <th class="text-left px-5 py-3 text-xs font-bold text-navy uppercase tracking-wider">No. Bukti</th>
+                  <th class="text-left px-5 py-3 text-xs font-bold text-navy uppercase tracking-wider">Jenis</th>
+                  <th class="text-left px-5 py-3 text-xs font-bold text-navy uppercase tracking-wider">Deskripsi</th>
+                  <th class="text-left px-5 py-3 text-xs font-bold text-navy uppercase tracking-wider">Penyerah</th>
+                  <th class="text-left px-5 py-3 text-xs font-bold text-navy uppercase tracking-wider">Tanggal</th>
+                  <th class="text-left px-5 py-3 text-xs font-bold text-navy uppercase tracking-wider">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="bukti-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CARA KERJA
+    ═══════════════════════════════════════════ -->
+    <section id="cara-kerja" class="py-24 bg-white relative overflow-hidden">
+      <div class="absolute right-8 top-1/2 -translate-y-1/2 opacity-[0.03] pointer-events-none" aria-hidden="true">
+        <svg width="420" height="420" viewBox="0 0 24 24" fill="#0f2d5c"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <span class="text-gold font-semibold text-xs uppercase tracking-[0.2em] border border-gold/30 px-4 py-1 rounded-full">Alur Kerja</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-5 mb-4">Cara Kerja EviTrack</h2>
+          <p class="text-gray-500 max-w-xl mx-auto text-sm">Empat langkah sederhana untuk mendapatkan berita acara penerimaan barang bukti yang terstandar.</p>
+        </div>
+        <div class="grid md:grid-cols-4 gap-6">
+          <!-- Steps -->
+          <div class="bg-white rounded-2xl p-7 shadow-sm border border-gray-100 text-center group hover:shadow-xl hover:-translate-y-1.5 transition-all relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <div class="w-14 h-14 bg-navy rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-gold transition-colors shadow-md">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            </div>
+            <div class="w-6 h-6 bg-gold rounded-full text-white text-xs font-bold font-serif flex items-center justify-center mx-auto -mt-1 mb-3 shadow">1</div>
+            <h3 class="font-serif text-base font-bold text-navy mb-2">Pilih Jenis Bukti</h3>
+            <p class="text-gray-500 text-xs leading-relaxed">Pilih kategori barang bukti dari 5 jenis yang tersedia.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-7 shadow-sm border border-gray-100 text-center group hover:shadow-xl hover:-translate-y-1.5 transition-all relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <div class="w-14 h-14 bg-navy rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-gold transition-colors shadow-md">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </div>
+            <div class="w-6 h-6 bg-gold rounded-full text-white text-xs font-bold font-serif flex items-center justify-center mx-auto -mt-1 mb-3 shadow">2</div>
+            <h3 class="font-serif text-base font-bold text-navy mb-2">Isi Formulir</h3>
+            <p class="text-gray-500 text-xs leading-relaxed">Isi data advokat, penyerah bukti, deskripsi, dan kondisi bukti.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-7 shadow-sm border border-gray-100 text-center group hover:shadow-xl hover:-translate-y-1.5 transition-all relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <div class="w-14 h-14 bg-navy rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-gold transition-colors shadow-md">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
+            </div>
+            <div class="w-6 h-6 bg-gold rounded-full text-white text-xs font-bold font-serif flex items-center justify-center mx-auto -mt-1 mb-3 shadow">3</div>
+            <h3 class="font-serif text-base font-bold text-navy mb-2">Pratinjau Berita Acara</h3>
+            <p class="text-gray-500 text-xs leading-relaxed">Lihat pratinjau berita acara secara real-time saat formulir diisi.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-7 shadow-sm border border-gray-100 text-center group hover:shadow-xl hover:-translate-y-1.5 transition-all relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <div class="w-14 h-14 bg-navy rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-gold transition-colors shadow-md">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            </div>
+            <div class="w-6 h-6 bg-gold rounded-full text-white text-xs font-bold font-serif flex items-center justify-center mx-auto -mt-1 mb-3 shadow">4</div>
+            <h3 class="font-serif text-base font-bold text-navy mb-2">Simpan &amp; Cetak</h3>
+            <p class="text-gray-500 text-xs leading-relaxed">Simpan ke daftar, cetak sebagai PDF, atau salin teks berita acara.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         FAQ
+    ═══════════════════════════════════════════ -->
+    <section id="faq" class="py-24" style="background: linear-gradient(160deg,#f0f4fb 0%,#f8f5ff 50%,#f0f4fb 100%);">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+          <span class="text-gold font-semibold text-xs uppercase tracking-[0.2em] border border-gold/30 px-4 py-1 rounded-full">Pertanyaan Umum</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-5 mb-3">Pertanyaan yang Sering Diajukan</h2>
+          <p class="text-gray-400 text-sm">Temukan jawaban mengenai penggunaan EviTrack.</p>
+        </div>
+        <div class="space-y-3" id="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         KONTAK
+    ═══════════════════════════════════════════ -->
+    <section id="kontak" class="py-24 relative overflow-hidden" style="background: linear-gradient(135deg, #1a0000 0%, #5a0000 30%, #8B0000 60%, #4a0000 100%);">
+      <div class="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-transparent via-gold/50 to-transparent pointer-events-none"></div>
+      <div class="absolute right-0 top-0 h-full w-1 bg-gradient-to-b from-transparent via-gold/50 to-transparent pointer-events-none"></div>
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+        <span class="text-gold-light font-semibold text-xs uppercase tracking-[0.2em] border border-gold/30 px-4 py-1 rounded-full">Hubungi Kami</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-5 mb-4">Ada Pertanyaan?</h2>
+        <p class="text-red-200/80 max-w-xl mx-auto leading-relaxed mb-12 text-sm font-light">EviTrack adalah layanan edukasi hukum mandiri. Kami tidak menyediakan konsultasi hukum profesional, namun siap menjawab pertanyaan seputar penggunaan aplikasi.</p>
+        <div class="grid sm:grid-cols-3 gap-5">
+          <div class="bg-white/8 border border-gold/20 rounded-2xl p-7 backdrop-blur-sm hover:bg-white/12 hover:-translate-y-1 transition-all">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e8b55a" stroke-width="1.8" stroke-linecap="round" class="mx-auto mb-4"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <p class="font-serif font-semibold text-sm mb-1">Email</p>
+            <p class="text-red-200/70 text-xs">hello@evitrack.id</p>
+          </div>
+          <div class="bg-white/8 border border-gold/20 rounded-2xl p-7 backdrop-blur-sm hover:bg-white/12 hover:-translate-y-1 transition-all">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e8b55a" stroke-width="1.8" stroke-linecap="round" class="mx-auto mb-4"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <p class="font-serif font-semibold text-sm mb-1">Live Chat</p>
+            <p class="text-red-200/70 text-xs">Senin–Jumat, 09.00–17.00</p>
+          </div>
+          <div class="bg-white/8 border border-gold/20 rounded-2xl p-7 backdrop-blur-sm hover:bg-white/12 hover:-translate-y-1 transition-all">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e8b55a" stroke-width="1.8" stroke-linecap="round" class="mx-auto mb-4"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+            <p class="font-serif font-semibold text-sm mb-1">Twitter/X</p>
+            <p class="text-red-200/70 text-xs">@EviTrack_ID</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#180000] text-gray-500 border-t border-gold/10 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 bg-navy rounded-lg flex items-center justify-center">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#e8b55a" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <span class="font-serif font-bold text-white text-base">Evi<span class="text-gold-light">Track</span></span>
+            <span class="block text-[9px] text-gold/50 tracking-[0.18em] uppercase">Evidence &amp; Legal</span>
+          </div>
+        </div>
+        <p class="text-xs text-center text-gray-600">© 2025 EviTrack. Layanan pencatatan barang bukti digital. Bukan konsultasi hukum profesional.</p>
+        <div class="flex gap-4 text-xs text-gray-600">
+          <a href="#" class="hover:text-gold transition-colors">Kebijakan Privasi</a>
+          <a href="#" class="hover:text-gold transition-colors">Syarat &amp; Ketentuan</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       WIZARD MODAL
+  ═══════════════════════════════════════════ -->
+  <div id="wizard-overlay" class="fixed inset-0 z-[100] hidden" aria-modal="true" role="dialog">
+    <div id="wizard-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <div class="relative z-10 flex items-start justify-center min-h-screen p-4 py-8">
+      <div class="bg-white w-full max-w-6xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between px-6 py-4 border-b border-navy/20 bg-navy text-white flex-shrink-0">
+          <div class="flex items-center gap-3">
+            <div id="wizard-bukti-icon" class="w-9 h-9 bg-gold/20 rounded-lg flex items-center justify-center"></div>
+            <div>
+              <p class="text-xs text-blue-200 font-medium">Berita Acara Penerimaan</p>
+              <h2 id="wizard-title" class="font-serif font-bold text-sm sm:text-base"></h2>
+            </div>
+          </div>
+          <button id="close-wizard-btn" aria-label="Tutup" class="text-white/70 hover:text-white hover:bg-white/10 p-2 rounded-lg transition-colors">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <!-- Progress Bar -->
+        <div class="px-6 py-4 border-b border-gray-100 flex-shrink-0 bg-gray-50">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs text-gray-500 font-medium">Langkah</span>
+            <span id="progress-current" class="text-xs font-bold text-navy"></span>
+            <span class="text-xs text-gray-400">dari</span>
+            <span id="progress-total" class="text-xs font-bold text-navy"></span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div id="progress-bar" class="bg-gradient-to-r from-navy to-gold h-2 rounded-full transition-all duration-500" style="width:0%"></div>
+          </div>
+          <div id="step-indicators" class="flex gap-2 mt-3 overflow-x-auto pb-1 no-scrollbar"></div>
+        </div>
+        <!-- Body: Form + Preview -->
+        <div class="flex flex-col lg:flex-row flex-1 overflow-hidden">
+          <!-- Form Panel -->
+          <div class="flex-1 overflow-y-auto p-6" id="form-panel">
+            <div id="wizard-step-title" class="font-serif text-lg font-bold text-navy mb-1"></div>
+            <p id="wizard-step-desc" class="text-sm text-gray-500 mb-6"></p>
+            <form id="wizard-form" novalidate>
+              <div id="wizard-fields" class="space-y-5"></div>
+            </form>
+          </div>
+          <!-- Preview Panel -->
+          <div class="lg:w-[46%] bg-gray-50 border-t lg:border-t-0 lg:border-l border-gray-200 flex flex-col overflow-hidden">
+            <div class="px-5 py-3 border-b border-gray-200 bg-white flex items-center justify-between flex-shrink-0">
+              <div class="flex items-center gap-2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f2d5c" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span class="text-xs font-bold text-navy uppercase tracking-wide">Pratinjau Berita Acara</span>
+              </div>
+              <span class="text-xs text-gray-400 italic">Diperbarui otomatis</span>
+            </div>
+            <div class="flex-1 overflow-y-auto p-5">
+              <div id="doc-preview" class="document-preview bg-white rounded-lg border border-gray-200 p-6 min-h-64 shadow-sm text-sm leading-relaxed">
+                <p class="text-gray-400 italic text-center pt-10">Isi formulir untuk melihat pratinjau berita acara...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Footer -->
+        <div class="px-6 py-4 border-t border-gray-100 bg-gray-50 flex flex-wrap items-center justify-between gap-3 flex-shrink-0">
+          <button id="btn-prev" disabled class="flex items-center gap-2 text-sm font-semibold text-gray-600 border border-gray-300 px-5 py-2.5 rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Sebelumnya
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="btn-save-list" class="hidden items-center gap-2 text-sm font-semibold text-emerald-700 border border-emerald-300 px-5 py-2.5 rounded-lg hover:bg-emerald-50 transition-colors">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Simpan ke Daftar
+            </button>
+            <button id="btn-copy" class="hidden items-center gap-2 text-sm font-semibold text-navy border border-navy px-5 py-2.5 rounded-lg hover:bg-navy/5 transition-colors">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Salin Teks
+            </button>
+            <button id="btn-print" class="hidden items-center gap-2 text-sm font-semibold bg-gold text-white px-5 py-2.5 rounded-lg hover:bg-gold-dark transition-colors shadow-md">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              Cetak / PDF
+            </button>
+            <button id="btn-next" class="flex items-center gap-2 text-sm font-semibold bg-navy text-white px-5 py-2.5 rounded-lg hover:bg-navy-400 transition-colors shadow-md">
+              Selanjutnya
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[200] transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-gray-900 text-white text-sm font-medium px-5 py-3 rounded-xl shadow-xl flex items-center gap-3">
+      <svg id="toast-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+      <span id="toast-msg"></span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

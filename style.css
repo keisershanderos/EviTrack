@@ -1,0 +1,332 @@
+/* ============================================================
+   EviTrack — style.css
+   Custom styles & print rules.
+   Tailwind CSS handles most styling; this file covers:
+   - Scrollbar hiding
+   - Document preview (Berita Acara) typography
+   - @media print — only #print-area prints
+   - Smooth scroll
+   - Hero pattern
+   - Animation helpers
+   - Fancy typography & FAQ accordion
+============================================================ */
+
+/* ---------- Scroll Behavior ---------- */
+html { scroll-behavior: smooth; }
+
+/* ---------- Scrollbar hide utility ---------- */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ---------- Hero background grid pattern ---------- */
+.hero-grid-pattern {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ---------- Hero card float animation ---------- */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%        { transform: translateY(-10px); }
+}
+.hero-card { animation: float 5s ease-in-out infinite; }
+
+/* ---------- Navbar active-link indicator ---------- */
+.nav-link.active { color: #8B0000; font-weight: 700; letter-spacing: 0.01em; }
+.nav-link.active::after {
+  content: '';
+  display: block;
+  height: 2px;
+  background: #c9933a;
+  border-radius: 2px;
+  margin-top: 2px;
+}
+
+/* ---------- Professional typography ---------- */
+body {
+  font-feature-settings: "kern" 1, "liga" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ════════════════════════════════════════════════
+   BERITA ACARA PREVIEW TYPOGRAPHY
+   This replicates an official Indonesian legal document look.
+════════════════════════════════════════════════ */
+.document-preview {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: #111;
+}
+.document-preview h1 {
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.document-preview h2 {
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+.document-preview .ba-nomor {
+  font-size: 12px;
+  text-align: center;
+  margin-bottom: 14px;
+  color: #333;
+}
+.document-preview .doc-divider {
+  border: none;
+  border-top: 2px solid #111;
+  margin: 10px 0;
+}
+.document-preview .doc-divider-thin {
+  border: none;
+  border-top: 1px solid #666;
+  margin: 8px 0;
+}
+.document-preview p {
+  margin-bottom: 8px;
+  text-align: justify;
+}
+.document-preview .pasal {
+  font-weight: 700;
+  margin-top: 14px;
+  margin-bottom: 2px;
+}
+.document-preview .indent {
+  padding-left: 24px;
+}
+.document-preview .kop-instansi {
+  text-align: center;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 3px double #111;
+}
+.document-preview .kop-instansi .nama-instansi {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.document-preview .kop-instansi .sub-instansi {
+  font-size: 11px;
+}
+.document-preview .identitas-row {
+  display: grid;
+  grid-template-columns: 160px 10px 1fr;
+  gap: 2px 4px;
+  margin-bottom: 3px;
+}
+.document-preview .identitas-row .label { font-weight: 600; }
+.document-preview .signature-block {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.document-preview .signature-box { text-align: center; }
+.document-preview .signature-line {
+  border-bottom: 1px solid #333;
+  margin: 50px 12px 6px;
+}
+.document-preview .placeholder {
+  background: #fff9c4;
+  color: #856404;
+  border-radius: 2px;
+  padding: 0 2px;
+  font-style: italic;
+}
+/* Chain of Custody table */
+.document-preview .coc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 11px;
+}
+.document-preview .coc-table th,
+.document-preview .coc-table td {
+  border: 1px solid #666;
+  padding: 4px 8px;
+  text-align: left;
+}
+.document-preview .coc-table th {
+  background: #f0f0f0;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ════════════════════════════════════════════════
+   WIZARD FORM FIELD STYLES
+════════════════════════════════════════════════ */
+.wizard-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 5px;
+}
+.wizard-label .req { color: #ef4444; margin-left: 2px; }
+
+.wizard-input,
+.wizard-select,
+.wizard-textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #1f2937;
+  background: #ffffff;
+  border: 1.5px solid #d1d5db;
+  border-radius: 0.5rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  font-family: inherit;
+}
+.wizard-input:focus,
+.wizard-select:focus,
+.wizard-textarea:focus {
+  border-color: #8B0000;
+  box-shadow: 0 0 0 3px rgba(139,0,0,0.08);
+}
+.wizard-input.error,
+.wizard-select.error,
+.wizard-textarea.error {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239,68,68,0.08);
+}
+.wizard-textarea { resize: vertical; min-height: 80px; }
+.field-error {
+  display: block;
+  font-size: 0.72rem;
+  color: #ef4444;
+  margin-top: 4px;
+  min-height: 1em;
+}
+.wizard-hint {
+  display: block;
+  font-size: 0.72rem;
+  color: #6b7280;
+  margin-top: 3px;
+}
+
+/* ---------- Step indicator pills ---------- */
+.step-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 1.5px solid #e5e7eb;
+  color: #9ca3af;
+  background: #f9fafb;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.step-pill.active { border-color: #8B0000; background: #8B0000; color: #fff; }
+.step-pill.done   { border-color: #16a34a; background: #f0fdf4; color: #16a34a; }
+
+/* ---------- FAQ Accordion ---------- */
+.faq-item {
+  border: 1.5px solid #e5e7eb;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.faq-item.open {
+  box-shadow: 0 4px 16px rgba(139,0,0,0.08);
+  border-color: #fca5a5;
+  border-left: 3px solid #8B0000;
+}
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #8B0000;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  gap: 12px;
+  transition: background 0.15s;
+  letter-spacing: 0.005em;
+}
+.faq-question:hover { background: #fff5f5; }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1); }
+.faq-answer-inner {
+  padding: 0.75rem 1.25rem 1rem;
+  font-size: 0.875rem;
+  color: #4b5563;
+  line-height: 1.7;
+  border-top: 1px solid #e5e7eb;
+}
+.faq-chevron { flex-shrink: 0; width: 18px; height: 18px; transition: transform 0.3s; }
+.faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+/* ---------- Toast ---------- */
+#toast.show { transform: translateY(0) !important; opacity: 1 !important; }
+
+/* ---------- Evidence list row hover ---------- */
+#bukti-tbody tr { transition: background 0.15s; }
+#bukti-tbody tr:hover { background: #fff5f5; }
+
+/* ════════════════════════════════════════════════
+   PRINT STYLES
+   window.print() shows only #print-area
+════════════════════════════════════════════════ */
+@media print {
+  body > * { display: none !important; }
+  #print-area { display: block !important; }
+
+  #print-area {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 11.5pt;
+    line-height: 1.85;
+    color: #000;
+    background: #fff;
+    padding: 2.5cm 2.5cm 3cm;
+    margin: 0;
+  }
+  #print-area h1 {
+    font-size: 13pt; font-weight: 700; text-align: center;
+    text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2pt;
+  }
+  #print-area h2 {
+    font-size: 11.5pt; font-weight: 700; text-align: center;
+    text-transform: uppercase; margin-bottom: 4pt;
+  }
+  #print-area .ba-nomor { text-align: center; font-size: 11pt; margin-bottom: 14pt; }
+  #print-area hr.doc-divider { border-top: 2pt solid #000; margin: 10pt 0; }
+  #print-area hr.doc-divider-thin { border-top: 0.5pt solid #666; margin: 8pt 0; }
+  #print-area p { text-align: justify; margin-bottom: 6pt; }
+  #print-area .pasal { font-weight: 700; margin-top: 12pt; }
+  #print-area .indent { padding-left: 24pt; }
+  #print-area .kop-instansi { text-align: center; border-bottom: 3pt double #000; padding-bottom: 8pt; margin-bottom: 8pt; }
+  #print-area .kop-instansi .nama-instansi { font-size: 14pt; font-weight: 700; }
+  #print-area .identitas-row { display: grid; grid-template-columns: 160pt 10pt 1fr; margin-bottom: 2pt; }
+  #print-area .identitas-row .label { font-weight: 600; }
+  #print-area .signature-block { display: grid; grid-template-columns: 1fr 1fr; gap: 24pt; margin-top: 36pt; }
+  #print-area .signature-box { text-align: center; }
+  #print-area .signature-line { border-bottom: 0.5pt solid #333; margin: 50pt 12pt 6pt; }
+  #print-area .placeholder { background: none; color: #000; font-style: normal; }
+  #print-area .coc-table { width: 100%; border-collapse: collapse; font-size: 10pt; margin: 6pt 0; }
+  #print-area .coc-table th, #print-area .coc-table td { border: 0.5pt solid #666; padding: 3pt 6pt; }
+  #print-area .coc-table th { background: #eee; font-weight: 700; }
+  @page { size: A4; margin: 0; }
+}
+
+@media (max-width: 1024px) {
+  #form-panel { max-height: 50vh; }
+}
